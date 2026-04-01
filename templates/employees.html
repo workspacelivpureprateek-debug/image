@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Add Employee</h2>
+  <form method="post" class="form-grid">
+    <input name="name" placeholder="Name" required>
+    <input name="role" placeholder="Role" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Employees</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead>
+    <tbody>
+      {% for employee in employees %}
+      <tr><td>{{ employee.name }}</td><td>{{ employee.role }}</td><td>{{ employee.email }}</td></tr>
+      {% else %}
+      <tr><td colspan="3">No employees yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

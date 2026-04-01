@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Add Task</h2>
+  <form method="post" class="form-grid">
+    <input name="title" placeholder="Task title" required>
+    <select name="employee_id">
+      <option value="">Unassigned</option>
+      {% for employee in employees %}
+      <option value="{{ employee.id }}">{{ employee.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="project_id">
+      <option value="">No project</option>
+      {% for project in projects %}
+      <option value="{{ project.id }}">{{ project.title }}</option>
+      {% endfor %}
+    </select>
+    <input name="due_date" type="date">
+    <select name="status">
+      <option>To Do</option>
+      <option>In Progress</option>
+      <option>Done</option>
+    </select>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Tasks</h2>
+  <table>
+    <thead><tr><th>Title</th><th>Owner</th><th>Project</th><th>Status</th><th>Due Date</th></tr></thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.owner or 'Unassigned' }}</td>
+        <td>{{ task.project or 'No project' }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.due_date or '-' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No tasks yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

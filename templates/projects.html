@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Add Project</h2>
+  <form method="post" class="form-grid">
+    <input name="title" placeholder="Project Title" required>
+    <input name="client" placeholder="Client" required>
+    <select name="status">
+      <option>Planning</option>
+      <option>Active</option>
+      <option>On Hold</option>
+      <option>Completed</option>
+    </select>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Projects</h2>
+  <table>
+    <thead><tr><th>Title</th><th>Client</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for project in projects %}
+      <tr><td>{{ project.title }}</td><td>{{ project.client }}</td><td>{{ project.status }}</td></tr>
+      {% else %}
+      <tr><td colspan="3">No projects yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
