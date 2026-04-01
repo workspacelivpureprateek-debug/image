@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="cards">
+  <article><h3>Employees</h3><p>{{ counts.employees }}</p></article>
+  <article><h3>Projects</h3><p>{{ counts.projects }}</p></article>
+  <article><h3>Tasks</h3><p>{{ counts.tasks }}</p></article>
+  <article><h3>Open Tasks</h3><p>{{ counts.open_tasks }}</p></article>
+</section>
+
+<section class="panel">
+  <h2>Task Pipeline</h2>
+  <ul>
+    {% for row in pipeline %}
+      <li>{{ row.status }}: {{ row.count }}</li>
+    {% else %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>Recent Tasks</h2>
+  <table>
+    <thead><tr><th>Task</th><th>Owner</th><th>Project</th><th>Status</th><th>Due</th></tr></thead>
+    <tbody>
+      {% for task in recent_tasks %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.owner or 'Unassigned' }}</td>
+        <td>{{ task.project or 'No Project' }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.due_date or '-' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No tasks available.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
